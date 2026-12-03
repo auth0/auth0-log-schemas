@@ -36,6 +36,131 @@
                                   "anyOf": [
                                     {
                                       "properties": {
+                                        "act": {
+                                          "anyOf": [
+                                            {
+                                              "properties": {
+                                                "act": {
+                                                  "anyOf": [
+                                                    {
+                                                      "properties": {
+                                                        "act": {
+                                                          "anyOf": [
+                                                            {
+                                                              "properties": {
+                                                                "act": {
+                                                                  "anyOf": [
+                                                                    {
+                                                                      "properties": {
+                                                                        "act": {
+                                                                          "anyOf": [
+                                                                            {
+                                                                              "properties": {
+                                                                                "iss": {
+                                                                                  "description": "Issuer of this actor's `sub`.",
+                                                                                  "type": [
+                                                                                    "string",
+                                                                                    "null"
+                                                                                  ]
+                                                                                },
+                                                                                "sub": {
+                                                                                  "type": [
+                                                                                    "string",
+                                                                                    "null"
+                                                                                  ]
+                                                                                }
+                                                                              },
+                                                                              "type": "object"
+                                                                            },
+                                                                            {
+                                                                              "type": "null"
+                                                                            }
+                                                                          ]
+                                                                        },
+                                                                        "iss": {
+                                                                          "description": "Issuer of this actor's `sub`.",
+                                                                          "type": [
+                                                                            "string",
+                                                                            "null"
+                                                                          ]
+                                                                        },
+                                                                        "sub": {
+                                                                          "type": [
+                                                                            "string",
+                                                                            "null"
+                                                                          ]
+                                                                        }
+                                                                      },
+                                                                      "type": "object"
+                                                                    },
+                                                                    {
+                                                                      "type": "null"
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                "iss": {
+                                                                  "description": "Issuer of this actor's `sub`.",
+                                                                  "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                  ]
+                                                                },
+                                                                "sub": {
+                                                                  "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                  ]
+                                                                }
+                                                              },
+                                                              "type": "object"
+                                                            },
+                                                            {
+                                                              "type": "null"
+                                                            }
+                                                          ]
+                                                        },
+                                                        "iss": {
+                                                          "description": "Issuer of this actor's `sub`.",
+                                                          "type": [
+                                                            "string",
+                                                            "null"
+                                                          ]
+                                                        },
+                                                        "sub": {
+                                                          "type": [
+                                                            "string",
+                                                            "null"
+                                                          ]
+                                                        }
+                                                      },
+                                                      "type": "object"
+                                                    },
+                                                    {
+                                                      "type": "null"
+                                                    }
+                                                  ]
+                                                },
+                                                "iss": {
+                                                  "description": "Issuer of this actor's `sub`.",
+                                                  "type": [
+                                                    "string",
+                                                    "null"
+                                                  ]
+                                                },
+                                                "sub": {
+                                                  "type": [
+                                                    "string",
+                                                    "null"
+                                                  ]
+                                                }
+                                              },
+                                              "type": "object"
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        },
                                         "iss": {
                                           "description": "Issuer of this actor's `sub`.",
                                           "type": [
