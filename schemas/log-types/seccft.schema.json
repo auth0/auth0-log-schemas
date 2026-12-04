@@ -123,6 +123,22 @@
             "executions"
           ],
           "type": "object"
+        },
+        "workload_federation": {
+          "description": "Set when the client authenticated with Workload Federation.",
+          "properties": {
+            "mapped_claims": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "description": "The claims of the external token mapped by the workload identity issuer, keyed by the target claim name set in the issuer's mappings.",
+              "type": "object"
+            }
+          },
+          "required": [
+            "mapped_claims"
+          ],
+          "type": "object"
         }
       },
       "required": [
