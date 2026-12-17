@@ -1,0 +1,269 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "Experiment authentication flow record. Emitted when an authentication flow reaches an outcome, capturing the flow outcome and any experiment attribution.",
+  "properties": {
+    "$event_schema": {
+      "description": "Event schema meta",
+      "allOf": [
+        {
+          "properties": {
+            "version": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "version"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "date": {
+      "description": "The date when the event occurred in ISO 8601 format",
+      "examples": [
+        "2024-01-15T10:30:00.000Z"
+      ],
+      "type": "string"
+    },
+    "description": {
+      "description": "Description of the event. This can also contain a description of the issue for failure logs.",
+      "type": "string"
+    },
+    "details": {
+      "description": "Log details",
+      "properties": {
+        "abandoned_at": {
+          "description": "When the flow was abandoned. Present only when outcome is 'abandoned'",
+          "allOf": [
+            {
+              "description": "Represents a date in string format. ISO 8601: The standard format for representing date and time, with the order of elements being year, month, day, hour, minutes, seconds, and milliseconds. For example, September 27, 2022 at 6 PM is represented as 2022-09-27 18:00:00.000",
+              "type": "string"
+            }
+          ]
+        },
+        "authentication_method": {
+          "description": "Authentication method. Absent unless type is 'login' or 'signup'. Present when type is 'login' or 'signup' and outcome is 'succeeded'",
+          "enum": [
+            "password",
+            "passkey",
+            "social",
+            "sso",
+            "passwordless",
+            "webauthn-platform",
+            "custom-authentication"
+          ],
+          "type": "string"
+        },
+        "completed_at": {
+          "description": "When the flow reached a terminal outcome. Present unless outcome is 'abandoned'",
+          "allOf": [
+            {
+              "description": "Represents a date in string format. ISO 8601: The standard format for representing date and time, with the order of elements being year, month, day, hour, minutes, seconds, and milliseconds. For example, September 27, 2022 at 6 PM is represented as 2022-09-27 18:00:00.000",
+              "type": "string"
+            }
+          ]
+        },
+        "duration": {
+          "description": "Flow duration as \"<seconds>s\", non-negative and equal to completed_at - initiated_at. Present unless outcome is 'abandoned'",
+          "type": "string"
+        },
+        "experience": {
+          "description": "Authentication experience. Present on every event",
+          "enum": [
+            "new-universal-login",
+            "classic"
+          ],
+          "type": "string"
+        },
+        "experiment": {
+          "description": "Experiment attribution for this flow, when the flow was part of an experiment.",
+          "properties": {
+            "allocation_percentage": {
+              "description": "Traffic percentage targeted, from 0 to 100. Present if and only if allocation_strategy is 'percentage'",
+              "type": "number"
+            },
+            "allocation_strategy": {
+              "description": "Strategy used to allocate this subject to a variation",
+              "enum": [
+                "percentage",
+                "segment"
+              ],
+              "type": "string"
+            },
+            "assignment_method": {
+              "description": "How the subject came to be assigned",
+              "enum": [
+                "auto",
+                "explicit"
+              ],
+              "type": "string"
+            },
+            "id": {
+              "description": "Public identifier of the experiment, matching ^exp_[A-Za-z0-9]{22}$",
+              "type": "string"
+            },
+            "is_control": {
+              "description": "True if this variation is the control group",
+              "type": "boolean"
+            },
+            "segment_id": {
+              "description": "Segment matched, non-empty. Present if and only if allocation_strategy is 'segment'",
+              "type": "string"
+            },
+            "state": {
+              "description": "Experiment state at assignment time",
+              "enum": [
+                "draft",
+                "active",
+                "paused"
+              ],
+              "type": "string"
+            },
+            "subject": {
+              "description": "Subject that was the unit of assignment",
+              "properties": {
+                "id": {
+                  "description": "Identifier of the subject, non-empty",
+                  "type": "string"
+                },
+                "id_type": {
+                  "description": "Type of identifier carried in id",
+                  "enum": [
+                    "user",
+                    "anonymous_session",
+                    "did"
+                  ],
+                  "type": "string"
+                },
+                "resolved_id": {
+                  "description": "Resolved identifier once identity became known, non-empty. Set with resolved_id_type or not at all",
+                  "type": "string"
+                },
+                "resolved_id_type": {
+                  "description": "Type of identifier carried in resolved_id. Set with resolved_id or not at all",
+                  "enum": [
+                    "user",
+                    "anonymous_session",
+                    "did"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "type": "object"
+            },
+            "variation_id": {
+              "description": "Public identifier of the variation assigned, matching ^var_[A-Za-z0-9]{22}$",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "initiated_at": {
+          "description": "When the flow was initiated. Present on every event",
+          "allOf": [
+            {
+              "description": "Represents a date in string format. ISO 8601: The standard format for representing date and time, with the order of elements being year, month, day, hour, minutes, seconds, and milliseconds. For example, September 27, 2022 at 6 PM is represented as 2022-09-27 18:00:00.000",
+              "type": "string"
+            }
+          ]
+        },
+        "mfa_factor": {
+          "description": "MFA factor. Absent unless type is 'mfa_enrollment' or 'mfa_challenge'. Present when type is 'mfa_enrollment' or 'mfa_challenge' and outcome is 'succeeded'",
+          "enum": [
+            "totp",
+            "push",
+            "sms",
+            "voice",
+            "email",
+            "webauthn-roaming",
+            "webauthn-platform",
+            "recovery-code",
+            "phone"
+          ],
+          "type": "string"
+        },
+        "outcome": {
+          "description": "Flow outcome. 'declined' only when type is 'mfa_enrollment' or 'passkey_enrollment'",
+          "enum": [
+            "succeeded",
+            "abandoned",
+            "declined",
+            "failed"
+          ],
+          "type": "string"
+        },
+        "transaction_id": {
+          "description": "Transaction ID to correlate log events that belong to the same authentication transaction.",
+          "type": "string"
+        },
+        "type": {
+          "description": "Flow type",
+          "enum": [
+            "login",
+            "signup",
+            "mfa_enrollment",
+            "mfa_challenge",
+            "passkey_enrollment",
+            "password_reset"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "experience",
+        "initiated_at",
+        "outcome",
+        "type"
+      ],
+      "type": "object"
+    },
+    "environment_name": {
+      "description": "The name of the environment where the event occurred",
+      "examples": [
+        "prod-eu-1",
+        "prod-us-1"
+      ],
+      "type": "string"
+    },
+    "is_mobile": {
+      "description": "Whether the request originated from a mobile device. Only present when user_agent is available.",
+      "type": "boolean"
+    },
+    "log_id": {
+      "description": "Log id",
+      "type": "string"
+    },
+    "tenant_name": {
+      "description": "Tenant name",
+      "type": "string"
+    },
+    "type": {
+      "const": "experiment_authentication_flow_recorded",
+      "description": "Experiment authentication flow record emitted for an authentication flow",
+      "type": "string"
+    },
+    "user_agent": {
+      "description": "The user_agent behind this log, when available",
+      "examples": [
+        "Chrome 120.0.0 / Mac OS X 10.15.7"
+      ],
+      "type": "string"
+    },
+    "user_id": {
+      "description": "ID of the user behind the auth flow, or of the user executing the action, whichever applies. For machine to machine auth flows, this field may contain an empty string. For failure logs, the value may be a valid ID, an invalid ID, or empty string",
+      "type": "string"
+    }
+  },
+  "required": [
+    "description",
+    "details",
+    "environment_name",
+    "log_id",
+    "tenant_name",
+    "type"
+  ],
+  "type": "object"
+}

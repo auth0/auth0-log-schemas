@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "description": "Organization Access Denied\n\nA login or token request was blocked because the organization is not allowed to use the application.",
+  "description": "Blocked Country Code\n\nA phone submission was rejected because its country is not permitted by the tenant's country code settings (allow or deny list). The phone number itself is never included; only its ISO 3166-1 alpha-2 country is recorded.",
   "properties": {
     "$event_schema": {
       "description": "Event schema meta",
@@ -24,10 +24,6 @@
         "string",
         "null"
       ]
-    },
-    "client_is_first_party": {
-      "description": "Whether the client in `client_id` is a first-party application (controlled by the tenant owner), as configured when the event was logged. Present when the client can be resolved in this tenant. For failure logs, the client may not have authenticated.",
-      "type": "boolean"
     },
     "client_name": {
       "description": "Client name associated with the client_id, when available. May be empty string.",
@@ -53,7 +49,29 @@
       "type": "string"
     },
     "details": {
-      "description": "Log details"
+      "description": "Log details",
+      "properties": {
+        "country_code": {
+          "description": "ISO 3166-1 alpha-2 code of the country that was blocked.",
+          "examples": [
+            "BR"
+          ],
+          "pattern": "^[A-Z]{2}$",
+          "type": "string"
+        },
+        "submission_path": {
+          "description": "Where the phone number was submitted. `ulp` (Universal Login) is the only value emitted today.",
+          "examples": [
+            "ulp"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "country_code",
+        "submission_path"
+      ],
+      "type": "object"
     },
     "environment_name": {
       "description": "The name of the environment where the event occurred",
@@ -61,14 +79,6 @@
         "prod-eu-1",
         "prod-us-1"
       ],
-      "type": "string"
-    },
-    "hostname": {
-      "description": "The hostname associated with the request. For forwarded requests, this should resolve to the original hostname. For failure logs, this may include invalid hostnames.",
-      "type": "string"
-    },
-    "identity_user_id": {
-      "description": "ID for the user as reported by the IdP.",
       "type": "string"
     },
     "ip": {
@@ -92,21 +102,34 @@
       "description": "Log id",
       "type": "string"
     },
-    "organization_id": {
-      "description": "ID of the organization related to this auth flow or action, when applicable. For failure logs, the value may be a valid ID, and invalid ID, or any other string.",
-      "type": "string"
-    },
-    "organization_name": {
-      "description": "Name of the organization in `organization_id`, when applicable and valid. May be an empty string.",
-      "type": "string"
+    "references": {
+      "description": "References for correlating related events across services and stitching them into distributed traces.",
+      "properties": {
+        "correlation_id": {
+          "description": "Correlation ID to trace related events across services.",
+          "maxLength": 128,
+          "type": "string"
+        },
+        "request_id": {
+          "description": "Per-request identifier assigned by the originating service, used to tie this event back to a single inbound request.",
+          "maxLength": 128,
+          "type": "string"
+        },
+        "trace_id": {
+          "description": "W3C trace ID (hex) to correlate this event with a distributed trace.",
+          "pattern": "^[a-f0-9]{32}$",
+          "type": "string"
+        }
+      },
+      "type": "object"
     },
     "tenant_name": {
       "description": "Tenant name",
       "type": "string"
     },
     "type": {
-      "const": "organization_access_denied",
-      "description": "Login blocked because the user's organization is not allowed to access the application",
+      "const": "blocked_country_code",
+      "description": "Blocked Country Code: a phone submission was rejected because its country is not permitted by the tenant's country code settings.",
       "type": "string"
     },
     "user_agent": {
@@ -119,23 +142,13 @@
     "user_id": {
       "description": "ID of the user behind the auth flow, or of the user executing the action, whichever applies. For machine to machine auth flows, this field may contain an empty string. For failure logs, the value may be a valid ID, an invalid ID, or empty string",
       "type": "string"
-    },
-    "user_name": {
-      "description": "Username of the user related to the ID is shown in `user_id`, when available. For failure logs, the value may be a valid username, an invalid username, or empty string.",
-      "examples": [
-        [
-          "example@example.com",
-          "+14155554321"
-        ]
-      ],
-      "type": "string"
     }
   },
   "required": [
     "client_name",
     "description",
+    "details",
     "environment_name",
-    "hostname",
     "ip",
     "log_id",
     "tenant_name",
