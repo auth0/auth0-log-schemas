@@ -36,6 +36,131 @@
                                   "anyOf": [
                                     {
                                       "properties": {
+                                        "act": {
+                                          "anyOf": [
+                                            {
+                                              "properties": {
+                                                "act": {
+                                                  "anyOf": [
+                                                    {
+                                                      "properties": {
+                                                        "act": {
+                                                          "anyOf": [
+                                                            {
+                                                              "properties": {
+                                                                "act": {
+                                                                  "anyOf": [
+                                                                    {
+                                                                      "properties": {
+                                                                        "act": {
+                                                                          "anyOf": [
+                                                                            {
+                                                                              "properties": {
+                                                                                "iss": {
+                                                                                  "description": "Issuer of this actor's `sub`.",
+                                                                                  "type": [
+                                                                                    "string",
+                                                                                    "null"
+                                                                                  ]
+                                                                                },
+                                                                                "sub": {
+                                                                                  "type": [
+                                                                                    "string",
+                                                                                    "null"
+                                                                                  ]
+                                                                                }
+                                                                              },
+                                                                              "type": "object"
+                                                                            },
+                                                                            {
+                                                                              "type": "null"
+                                                                            }
+                                                                          ]
+                                                                        },
+                                                                        "iss": {
+                                                                          "description": "Issuer of this actor's `sub`.",
+                                                                          "type": [
+                                                                            "string",
+                                                                            "null"
+                                                                          ]
+                                                                        },
+                                                                        "sub": {
+                                                                          "type": [
+                                                                            "string",
+                                                                            "null"
+                                                                          ]
+                                                                        }
+                                                                      },
+                                                                      "type": "object"
+                                                                    },
+                                                                    {
+                                                                      "type": "null"
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                "iss": {
+                                                                  "description": "Issuer of this actor's `sub`.",
+                                                                  "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                  ]
+                                                                },
+                                                                "sub": {
+                                                                  "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                  ]
+                                                                }
+                                                              },
+                                                              "type": "object"
+                                                            },
+                                                            {
+                                                              "type": "null"
+                                                            }
+                                                          ]
+                                                        },
+                                                        "iss": {
+                                                          "description": "Issuer of this actor's `sub`.",
+                                                          "type": [
+                                                            "string",
+                                                            "null"
+                                                          ]
+                                                        },
+                                                        "sub": {
+                                                          "type": [
+                                                            "string",
+                                                            "null"
+                                                          ]
+                                                        }
+                                                      },
+                                                      "type": "object"
+                                                    },
+                                                    {
+                                                      "type": "null"
+                                                    }
+                                                  ]
+                                                },
+                                                "iss": {
+                                                  "description": "Issuer of this actor's `sub`.",
+                                                  "type": [
+                                                    "string",
+                                                    "null"
+                                                  ]
+                                                },
+                                                "sub": {
+                                                  "type": [
+                                                    "string",
+                                                    "null"
+                                                  ]
+                                                }
+                                              },
+                                              "type": "object"
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        },
                                         "iss": {
                                           "description": "Issuer of this actor's `sub`.",
                                           "type": [
@@ -667,6 +792,61 @@
       ],
       "type": "object"
     },
+    "MyAccountOrganizationDetailsBase": {
+      "description": "Details of an organization operation in My Account API.",
+      "properties": {
+        "operation": {
+          "description": "Operation that was performed.",
+          "examples": [
+            "post_organization"
+          ],
+          "type": "string"
+        },
+        "org_id": {
+          "description": "ID of the organization. Present when the organization was created.",
+          "examples": [
+            "org_9ybsU1dN2dKfDkBi"
+          ],
+          "type": "string"
+        },
+        "request": {
+          "$ref": "#/definitions/MyOrganizationApiRequest"
+        }
+      },
+      "required": [
+        "operation"
+      ],
+      "type": "object"
+    },
+    "MyAccountOrganizationErrorDetailsBase": {
+      "description": "Details of a failed organization operation in My Account API.",
+      "properties": {
+        "error": {
+          "$ref": "#/definitions/MyOrganizationApiError"
+        },
+        "operation": {
+          "description": "Operation that was performed.",
+          "examples": [
+            "post_organization"
+          ],
+          "type": "string"
+        },
+        "org_id": {
+          "description": "ID of the organization. Present when the organization was created.",
+          "examples": [
+            "org_9ybsU1dN2dKfDkBi"
+          ],
+          "type": "string"
+        },
+        "request": {
+          "$ref": "#/definitions/MyOrganizationApiRequest"
+        }
+      },
+      "required": [
+        "operation"
+      ],
+      "type": "object"
+    },
     "MyOrganizationApiDetailsBase": {
       "description": "My Organization API base details",
       "properties": {
@@ -1152,6 +1332,12 @@
           "$ref": "#/definitions/directory_sync_started"
         },
         {
+          "$ref": "#/definitions/blocked_country_code"
+        },
+        {
+          "$ref": "#/definitions/experiment_authentication_flow_recorded"
+        },
+        {
           "$ref": "#/definitions/f"
         },
         {
@@ -1438,9 +1624,6 @@
         },
         {
           "$ref": "#/definitions/oidc_backchannel_logout_succeeded"
-        },
-        {
-          "$ref": "#/definitions/organization_access_denied"
         },
         {
           "$ref": "#/definitions/organization_member_added"
@@ -2614,6 +2797,153 @@
         "description",
         "details",
         "environment_name",
+        "log_id",
+        "tenant_name",
+        "type"
+      ],
+      "type": "object"
+    },
+    "blocked_country_code": {
+      "description": "Blocked Country Code\n\nA phone submission was rejected because its country is not permitted by the tenant's country code settings (allow or deny list). The phone number itself is never included; only its ISO 3166-1 alpha-2 country is recorded.",
+      "properties": {
+        "$event_schema": {
+          "description": "Event schema meta",
+          "allOf": [
+            {
+              "$ref": "#/definitions/SchemaMeta"
+            }
+          ]
+        },
+        "client_id": {
+          "description": "Client related to the API call. Clients are also called applications. The underlying application may not be owned by your tenant and may not be accessible. For failure logs, this may be a valid ID, an invalid one, or any ID.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "client_name": {
+          "description": "Client name associated with the client_id, when available. May be empty string.",
+          "type": "string"
+        },
+        "connection": {
+          "description": "Name of the connection, when available. The connection here matches the `connection_id` field.",
+          "type": "string"
+        },
+        "connection_id": {
+          "description": "ID of the connection on which the auth flow is happening or connection of the user doing the action, when applicable. For failure logs this field may contain an invalid ID.",
+          "type": "string"
+        },
+        "date": {
+          "description": "The date when the event occurred in ISO 8601 format",
+          "examples": [
+            "2024-01-15T10:30:00.000Z"
+          ],
+          "type": "string"
+        },
+        "description": {
+          "description": "Description of the event. This can also contain a description of the issue for failure logs.",
+          "type": "string"
+        },
+        "details": {
+          "description": "Log details",
+          "properties": {
+            "country_code": {
+              "description": "ISO 3166-1 alpha-2 code of the country that was blocked.",
+              "examples": [
+                "BR"
+              ],
+              "pattern": "^[A-Z]{2}$",
+              "type": "string"
+            },
+            "submission_path": {
+              "description": "Where the phone number was submitted. `ulp` (Universal Login) is the only value emitted today.",
+              "examples": [
+                "ulp"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "country_code",
+            "submission_path"
+          ],
+          "type": "object"
+        },
+        "environment_name": {
+          "description": "The name of the environment where the event occurred",
+          "examples": [
+            "prod-eu-1",
+            "prod-us-1"
+          ],
+          "type": "string"
+        },
+        "ip": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/IPV4"
+            },
+            {
+              "$ref": "#/definitions/IPV6"
+            }
+          ],
+          "description": "The IP address associated with the request. For an auth related log this should be the end user IP. For a machine-to-machine auth flow this should be the IP of the computer doing the authentication. For management logs like `sapi` and `mgmt_api_read` this should be the IP of the admin using the manage dashboard."
+        },
+        "is_mobile": {
+          "description": "Whether the request originated from a mobile device. Only present when user_agent is available.",
+          "type": "boolean"
+        },
+        "log_id": {
+          "description": "Log id",
+          "type": "string"
+        },
+        "references": {
+          "description": "References for correlating related events across services and stitching them into distributed traces.",
+          "properties": {
+            "correlation_id": {
+              "description": "Correlation ID to trace related events across services.",
+              "maxLength": 128,
+              "type": "string"
+            },
+            "request_id": {
+              "description": "Per-request identifier assigned by the originating service, used to tie this event back to a single inbound request.",
+              "maxLength": 128,
+              "type": "string"
+            },
+            "trace_id": {
+              "description": "W3C trace ID (hex) to correlate this event with a distributed trace.",
+              "pattern": "^[a-f0-9]{32}$",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "tenant_name": {
+          "description": "Tenant name",
+          "type": "string"
+        },
+        "type": {
+          "const": "blocked_country_code",
+          "description": "Blocked Country Code: a phone submission was rejected because its country is not permitted by the tenant's country code settings.",
+          "type": "string"
+        },
+        "user_agent": {
+          "description": "The user_agent behind this log, when available",
+          "examples": [
+            "Chrome 120.0.0 / Mac OS X 10.15.7"
+          ],
+          "type": "string"
+        },
+        "user_id": {
+          "description": "ID of the user behind the auth flow, or of the user executing the action, whichever applies. For machine to machine auth flows, this field may contain an empty string. For failure logs, the value may be a valid ID, an invalid ID, or empty string",
+          "type": "string"
+        }
+      },
+      "required": [
+        "client_name",
+        "description",
+        "details",
+        "environment_name",
+        "ip",
         "log_id",
         "tenant_name",
         "type"
@@ -5168,6 +5498,263 @@
         "log_id",
         "strategy",
         "strategy_type",
+        "tenant_name",
+        "type"
+      ],
+      "type": "object"
+    },
+    "experiment_authentication_flow_recorded": {
+      "description": "Experiment authentication flow record. Emitted when an authentication flow reaches an outcome, capturing the flow outcome and any experiment attribution.",
+      "properties": {
+        "$event_schema": {
+          "description": "Event schema meta",
+          "allOf": [
+            {
+              "$ref": "#/definitions/SchemaMeta"
+            }
+          ]
+        },
+        "date": {
+          "description": "The date when the event occurred in ISO 8601 format",
+          "examples": [
+            "2024-01-15T10:30:00.000Z"
+          ],
+          "type": "string"
+        },
+        "description": {
+          "description": "Description of the event. This can also contain a description of the issue for failure logs.",
+          "type": "string"
+        },
+        "details": {
+          "description": "Log details",
+          "properties": {
+            "abandoned_at": {
+              "description": "When the flow was abandoned. Present only when outcome is 'abandoned'",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/Date"
+                }
+              ]
+            },
+            "authentication_method": {
+              "description": "Authentication method. Absent unless type is 'login' or 'signup'. Present when type is 'login' or 'signup' and outcome is 'succeeded'",
+              "enum": [
+                "password",
+                "passkey",
+                "social",
+                "sso",
+                "passwordless",
+                "webauthn-platform",
+                "custom-authentication"
+              ],
+              "type": "string"
+            },
+            "completed_at": {
+              "description": "When the flow reached a terminal outcome. Present unless outcome is 'abandoned'",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/Date"
+                }
+              ]
+            },
+            "duration": {
+              "description": "Flow duration as \"<seconds>s\", non-negative and equal to completed_at - initiated_at. Present unless outcome is 'abandoned'",
+              "type": "string"
+            },
+            "experience": {
+              "description": "Authentication experience. Present on every event",
+              "enum": [
+                "new-universal-login",
+                "classic"
+              ],
+              "type": "string"
+            },
+            "experiment": {
+              "description": "Experiment attribution for this flow, when the flow was part of an experiment.",
+              "properties": {
+                "allocation_percentage": {
+                  "description": "Traffic percentage targeted, from 0 to 100. Present if and only if allocation_strategy is 'percentage'",
+                  "type": "number"
+                },
+                "allocation_strategy": {
+                  "description": "Strategy used to allocate this subject to a variation",
+                  "enum": [
+                    "percentage",
+                    "segment"
+                  ],
+                  "type": "string"
+                },
+                "assignment_method": {
+                  "description": "How the subject came to be assigned",
+                  "enum": [
+                    "auto",
+                    "explicit"
+                  ],
+                  "type": "string"
+                },
+                "id": {
+                  "description": "Public identifier of the experiment, matching ^exp_[A-Za-z0-9]{22}$",
+                  "type": "string"
+                },
+                "is_control": {
+                  "description": "True if this variation is the control group",
+                  "type": "boolean"
+                },
+                "segment_id": {
+                  "description": "Segment matched, non-empty. Present if and only if allocation_strategy is 'segment'",
+                  "type": "string"
+                },
+                "state": {
+                  "description": "Experiment state at assignment time",
+                  "enum": [
+                    "draft",
+                    "active",
+                    "paused"
+                  ],
+                  "type": "string"
+                },
+                "subject": {
+                  "description": "Subject that was the unit of assignment",
+                  "properties": {
+                    "id": {
+                      "description": "Identifier of the subject, non-empty",
+                      "type": "string"
+                    },
+                    "id_type": {
+                      "description": "Type of identifier carried in id",
+                      "enum": [
+                        "user",
+                        "anonymous_session",
+                        "did"
+                      ],
+                      "type": "string"
+                    },
+                    "resolved_id": {
+                      "description": "Resolved identifier once identity became known, non-empty. Set with resolved_id_type or not at all",
+                      "type": "string"
+                    },
+                    "resolved_id_type": {
+                      "description": "Type of identifier carried in resolved_id. Set with resolved_id or not at all",
+                      "enum": [
+                        "user",
+                        "anonymous_session",
+                        "did"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "type": "object"
+                },
+                "variation_id": {
+                  "description": "Public identifier of the variation assigned, matching ^var_[A-Za-z0-9]{22}$",
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "initiated_at": {
+              "description": "When the flow was initiated. Present on every event",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/Date"
+                }
+              ]
+            },
+            "mfa_factor": {
+              "description": "MFA factor. Absent unless type is 'mfa_enrollment' or 'mfa_challenge'. Present when type is 'mfa_enrollment' or 'mfa_challenge' and outcome is 'succeeded'",
+              "enum": [
+                "totp",
+                "push",
+                "sms",
+                "voice",
+                "email",
+                "webauthn-roaming",
+                "webauthn-platform",
+                "recovery-code",
+                "phone"
+              ],
+              "type": "string"
+            },
+            "outcome": {
+              "description": "Flow outcome. 'declined' only when type is 'mfa_enrollment' or 'passkey_enrollment'",
+              "enum": [
+                "succeeded",
+                "abandoned",
+                "declined",
+                "failed"
+              ],
+              "type": "string"
+            },
+            "transaction_id": {
+              "description": "Transaction ID to correlate log events that belong to the same authentication transaction.",
+              "type": "string"
+            },
+            "type": {
+              "description": "Flow type",
+              "enum": [
+                "login",
+                "signup",
+                "mfa_enrollment",
+                "mfa_challenge",
+                "passkey_enrollment",
+                "password_reset"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "experience",
+            "initiated_at",
+            "outcome",
+            "type"
+          ],
+          "type": "object"
+        },
+        "environment_name": {
+          "description": "The name of the environment where the event occurred",
+          "examples": [
+            "prod-eu-1",
+            "prod-us-1"
+          ],
+          "type": "string"
+        },
+        "is_mobile": {
+          "description": "Whether the request originated from a mobile device. Only present when user_agent is available.",
+          "type": "boolean"
+        },
+        "log_id": {
+          "description": "Log id",
+          "type": "string"
+        },
+        "tenant_name": {
+          "description": "Tenant name",
+          "type": "string"
+        },
+        "type": {
+          "const": "experiment_authentication_flow_recorded",
+          "description": "Experiment authentication flow record emitted for an authentication flow",
+          "type": "string"
+        },
+        "user_agent": {
+          "description": "The user_agent behind this log, when available",
+          "examples": [
+            "Chrome 120.0.0 / Mac OS X 10.15.7"
+          ],
+          "type": "string"
+        },
+        "user_id": {
+          "description": "ID of the user behind the auth flow, or of the user executing the action, whichever applies. For machine to machine auth flows, this field may contain an empty string. For failure logs, the value may be a valid ID, an invalid ID, or empty string",
+          "type": "string"
+        }
+      },
+      "required": [
+        "description",
+        "details",
+        "environment_name",
+        "log_id",
         "tenant_name",
         "type"
       ],
@@ -20895,140 +21482,6 @@
       ],
       "type": "object"
     },
-    "organization_access_denied": {
-      "description": "Organization Access Denied\n\nA login or token request was blocked because the organization is not allowed to use the application.",
-      "properties": {
-        "$event_schema": {
-          "description": "Event schema meta",
-          "allOf": [
-            {
-              "$ref": "#/definitions/SchemaMeta"
-            }
-          ]
-        },
-        "client_id": {
-          "description": "Client related to the API call. Clients are also called applications. The underlying application may not be owned by your tenant and may not be accessible. For failure logs, this may be a valid ID, an invalid one, or any ID.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "client_is_first_party": {
-          "description": "Whether the client in `client_id` is a first-party application (controlled by the tenant owner), as configured when the event was logged. Present when the client can be resolved in this tenant. For failure logs, the client may not have authenticated.",
-          "type": "boolean"
-        },
-        "client_name": {
-          "description": "Client name associated with the client_id, when available. May be empty string.",
-          "type": "string"
-        },
-        "connection": {
-          "description": "Name of the connection, when available. The connection here matches the `connection_id` field.",
-          "type": "string"
-        },
-        "connection_id": {
-          "description": "ID of the connection on which the auth flow is happening or connection of the user doing the action, when applicable. For failure logs this field may contain an invalid ID.",
-          "type": "string"
-        },
-        "date": {
-          "description": "The date when the event occurred in ISO 8601 format",
-          "examples": [
-            "2024-01-15T10:30:00.000Z"
-          ],
-          "type": "string"
-        },
-        "description": {
-          "description": "Description of the event. This can also contain a description of the issue for failure logs.",
-          "type": "string"
-        },
-        "details": {
-          "description": "Log details"
-        },
-        "environment_name": {
-          "description": "The name of the environment where the event occurred",
-          "examples": [
-            "prod-eu-1",
-            "prod-us-1"
-          ],
-          "type": "string"
-        },
-        "hostname": {
-          "description": "The hostname associated with the request. For forwarded requests, this should resolve to the original hostname. For failure logs, this may include invalid hostnames.",
-          "type": "string"
-        },
-        "identity_user_id": {
-          "description": "ID for the user as reported by the IdP.",
-          "type": "string"
-        },
-        "ip": {
-          "anyOf": [
-            {
-              "$ref": "#/definitions/IPV4"
-            },
-            {
-              "$ref": "#/definitions/IPV6"
-            }
-          ],
-          "description": "The IP address associated with the request. For an auth related log this should be the end user IP. For a machine-to-machine auth flow this should be the IP of the computer doing the authentication. For management logs like `sapi` and `mgmt_api_read` this should be the IP of the admin using the manage dashboard."
-        },
-        "is_mobile": {
-          "description": "Whether the request originated from a mobile device. Only present when user_agent is available.",
-          "type": "boolean"
-        },
-        "log_id": {
-          "description": "Log id",
-          "type": "string"
-        },
-        "organization_id": {
-          "description": "ID of the organization related to this auth flow or action, when applicable. For failure logs, the value may be a valid ID, and invalid ID, or any other string.",
-          "type": "string"
-        },
-        "organization_name": {
-          "description": "Name of the organization in `organization_id`, when applicable and valid. May be an empty string.",
-          "type": "string"
-        },
-        "tenant_name": {
-          "description": "Tenant name",
-          "type": "string"
-        },
-        "type": {
-          "const": "organization_access_denied",
-          "description": "Login blocked because the user's organization is not allowed to access the application",
-          "type": "string"
-        },
-        "user_agent": {
-          "description": "The user_agent behind this log, when available",
-          "examples": [
-            "Chrome 120.0.0 / Mac OS X 10.15.7"
-          ],
-          "type": "string"
-        },
-        "user_id": {
-          "description": "ID of the user behind the auth flow, or of the user executing the action, whichever applies. For machine to machine auth flows, this field may contain an empty string. For failure logs, the value may be a valid ID, an invalid ID, or empty string",
-          "type": "string"
-        },
-        "user_name": {
-          "description": "Username of the user related to the ID is shown in `user_id`, when available. For failure logs, the value may be a valid username, an invalid username, or empty string.",
-          "examples": [
-            [
-              "example@example.com",
-              "+14155554321"
-            ]
-          ],
-          "type": "string"
-        }
-      },
-      "required": [
-        "client_name",
-        "description",
-        "environment_name",
-        "hostname",
-        "ip",
-        "log_id",
-        "tenant_name",
-        "type"
-      ],
-      "type": "object"
-    },
     "organization_member_added": {
       "description": "Organization Member Added Operation",
       "properties": {
@@ -25530,6 +25983,22 @@
             },
             "actions": {
               "$ref": "#/definitions/ActionExecutions"
+            },
+            "workload_federation": {
+              "description": "Set when the client authenticated with Workload Federation.",
+              "properties": {
+                "mapped_claims": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "description": "The claims of the external token mapped by the workload identity issuer, keyed by the target claim name set in the issuer's mappings.",
+                  "type": "object"
+                }
+              },
+              "required": [
+                "mapped_claims"
+              ],
+              "type": "object"
             }
           },
           "required": [
